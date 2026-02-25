@@ -1,0 +1,163 @@
+<!-- Діалог конфігурації вузла alert-stats -->
+<!-- Документація: https://nodered.org/docs/creating-nodes/node-html -->
+
+<script type="text/javascript">
+    // Реєстрація вузла на стороні клієнта (редактора)
+    // Документація: https://nodered.org/docs/creating-nodes/node-html#registering-a-node-type
+    RED.nodes.registerType("alert-stats", {
+        // Категорія в палітрі вузлів
+        category: "function",
+
+        // Колір вузла в редакторі
+        color: "#E97C2D",
+
+        // Поля конфігурації (зберігаються в потоці)
+        defaults: {
+            name:         { value: "" },
+            locationUid:  { value: "" },
+            outputFormat: { value: "object" },
+            minDuration:  { value: 0, validate: RED.validators.number() }
+        },
+
+        // Кількість входів і виходів
+        inputs:  1,
+        outputs: 1,
+
+        // Іконка вузла (з Font Awesome або вбудовані)
+        // Документація: https://nodered.org/docs/creating-nodes/appearance#icon
+        icon: "font-awesome/fa-bar-chart",
+
+        // Підпис вузла в редакторі
+        label: function () {
+            return this.name || "alert-stats";
+        },
+
+        // Колір рамки вузла (лівий край)
+        labelStyle: function () {
+            return this.name ? "node_label_italic" : "";
+        },
+
+        // Підказка при наведенні
+        paletteLabel: "alert-stats",
+
+        // Функція що виконується при відкритті діалогу
+        oneditprepare: function () {
+            // Нічого додаткового не потрібно
+        }
+    });
+</script>
+
+<!-- Шаблон діалогу редагування -->
+<!-- Документація: https://nodered.org/docs/creating-nodes/node-html#edit-dialog -->
+<script type="text/html" data-template-name="alert-stats">
+
+    <!-- Поле: Назва вузла -->
+    <div class="form-row">
+        <label for="node-input-name">
+            <i class="fa fa-tag"></i> Назва
+        </label>
+        <input type="text" id="node-input-name" placeholder="alert-stats">
+    </div>
+
+    <hr>
+
+    <!-- Поле: ID регіону для фільтрації -->
+    <div class="form-row">
+        <label for="node-input-locationUid">
+            <i class="fa fa-filter"></i> Location UID
+        </label>
+        <input type="text" id="node-input-locationUid" placeholder="напр. 11 (Закарпаття), порожньо = всі">
+    </div>
+
+    <!-- Поле: Мінімальна тривалість для фільтрації -->
+    <div class="form-row">
+        <label for="node-input-minDuration">
+            <i class="fa fa-clock-o"></i> Мін. тривалість (с)
+        </label>
+        <input type="number" id="node-input-minDuration" placeholder="0" min="0">
+    </div>
+
+    <!-- Поле: Формат виводу -->
+    <div class="form-row">
+        <label for="node-input-outputFormat">
+            <i class="fa fa-list"></i> Формат виводу
+        </label>
+        <select id="node-input-outputFormat">
+            <option value="object">Об'єкт (object)</option>
+            <option value="string">Рядок (string)</option>
+        </select>
+    </div>
+
+</script>
+
+<!-- Текст довідки вузла (відображається в панелі Info) -->
+<!-- Документація: https://nodered.org/docs/creating-nodes/node-html#help-text -->
+<script type="text/html" data-help-name="alert-stats">
+    <p>
+        Вузол <strong>alert-stats</strong> обчислює статистику повітряних тривог
+        із масиву даних API alerts.in.ua.
+    </p>
+
+    <h3>Вхідні дані</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">array</span></dt>
+        <dd>
+            Масив об'єктів тривог з полями:
+            <code>location_uid</code>, <code>started_at</code>, <code>finished_at</code>.
+        </dd>
+    </dl>
+
+    <h3>Вихідні дані</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object | string</span></dt>
+        <dd>
+            Статистика тривог. У форматі <b>object</b>:
+            <ul>
+                <li><code>count</code> — кількість тривог</li>
+                <li><code>totalDuration</code> — загальна тривалість (сек)</li>
+                <li><code>minDuration</code> — мінімальна тривалість (сек)</li>
+                <li><code>maxDuration</code> — максимальна тривалість (сек)</li>
+                <li><code>avgDuration</code> — середня тривалість (сек)</li>
+                <li><code>totalDays</code> — загальна тривалість (дні)</li>
+                <li><code>minMinutes</code> — мінімальна тривалість (хв)</li>
+                <li><code>maxHours</code> — максимальна тривалість (год)</li>
+                <li><code>avgMinutes</code> — середня тривалість (хв)</li>
+            </ul>
+        </dd>
+        <dt>stats <span class="property-type">object</span></dt>
+        <dd>Завжди містить об'єкт статистики незалежно від формату виводу.</dd>
+    </dl>
+
+    <h3>Налаштування</h3>
+    <dl class="message-properties">
+        <dt>Location UID</dt>
+        <dd>
+            Фільтр за регіоном. Наприклад: <code>11</code> — Закарпатська область.
+            Залиште порожнім щоб обробляти всі регіони.
+        </dd>
+        <dt>Мін. тривалість</dt>
+        <dd>Мінімальна тривалість тривоги в секундах для включення в статистику.</dd>
+        <dt>Формат виводу</dt>
+        <dd><code>object</code> — об'єкт з усіма полями; <code>string</code> — текстовий рядок.</dd>
+    </dl>
+
+    <h3>Приклад</h3>
+    <pre>
+// Вхід:
+msg.payload = [
+  {
+    location_uid: "11",
+    started_at: "2024-01-14T10:30:33.000Z",
+    finished_at: "2024-01-14T10:57:05.000Z"
+  }
+]
+
+// Вихід (object):
+msg.payload = {
+  count: 1,
+  avgMinutes: 27,
+  maxHours: 1,
+  ...
+}
+    </pre>
+</script>

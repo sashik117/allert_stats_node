@@ -1,0 +1,28 @@
+{
+  "name": "nr-contrib-alert-stats",
+  "version": "1.0.0",
+  "description": "Node-RED вузол для обчислення статистики повітряних тривог з API alerts.in.ua",
+  "keywords": [
+    "node-red",
+    "alert",
+    "ukraine",
+    "statistics",
+    "air-raid"
+  ],
+  "author": "Student",
+  "license": "MIT",
+  "main": "index.js",
+  "node-red": {
+    "version": ">=3.0.0",
+    "nodes": {
+      "alert-stats": "alert-stats/alert-stats.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/nr-contrib-alert-stats"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

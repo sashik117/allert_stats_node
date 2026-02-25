@@ -1,0 +1,120 @@
+[
+  {
+    "id": "tab_pr7",
+    "type": "tab",
+    "label": "Practice #7 - alert-stats",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "n7_inject_array",
+    "type": "inject",
+    "z": "tab_pr7",
+    "name": "Тестові тривоги (масив)",
+    "props": [{"p": "payload"}],
+    "once": false,
+    "payload": "[{\"id\":60746,\"location_uid\":\"11\",\"started_at\":\"2024-01-14T10:30:33.000Z\",\"finished_at\":\"2024-01-14T10:57:05.000Z\",\"alert_type\":\"air_raid\"},{\"id\":61646,\"location_uid\":\"11\",\"started_at\":\"2024-01-23T04:13:01.000Z\",\"finished_at\":\"2024-01-23T06:15:48.000Z\",\"alert_type\":\"air_raid\"},{\"id\":60637,\"location_uid\":\"11\",\"started_at\":\"2024-01-13T09:52:53.000Z\",\"finished_at\":\"2024-01-13T11:13:53.000Z\",\"alert_type\":\"air_raid\"},{\"id\":58921,\"location_uid\":\"11\",\"started_at\":\"2023-12-29T05:05:00.000Z\",\"finished_at\":\"2023-12-29T07:30:59.000Z\",\"alert_type\":\"air_raid\"},{\"id\":60885,\"location_uid\":\"11\",\"started_at\":\"2024-01-16T08:37:40.000Z\",\"finished_at\":\"2024-01-16T09:57:23.000Z\",\"alert_type\":\"air_raid\"},{\"id\":60200,\"location_uid\":\"22\",\"started_at\":\"2024-01-08T04:21:21.000Z\",\"finished_at\":\"2024-01-08T06:25:09.000Z\",\"alert_type\":\"air_raid\"}]",
+    "payloadType": "json",
+    "x": 180, "y": 100,
+    "wires": [["n7_stats_object"]]
+  },
+  {
+    "id": "n7_stats_object",
+    "type": "alert-stats",
+    "z": "tab_pr7",
+    "name": "Статистика (об'єкт)",
+    "locationUid": "11",
+    "outputFormat": "object",
+    "minDuration": 0,
+    "x": 460, "y": 100,
+    "wires": [["n7_debug_object"]]
+  },
+  {
+    "id": "n7_debug_object",
+    "type": "debug",
+    "z": "tab_pr7",
+    "name": "Результат (object)",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 720, "y": 100,
+    "wires": []
+  },
+  {
+    "id": "n7_inject_string",
+    "type": "inject",
+    "z": "tab_pr7",
+    "name": "Тест формат string",
+    "props": [{"p": "payload"}],
+    "once": false,
+    "payload": "[{\"id\":60746,\"location_uid\":\"11\",\"started_at\":\"2024-01-14T10:30:33.000Z\",\"finished_at\":\"2024-01-14T10:57:05.000Z\",\"alert_type\":\"air_raid\"},{\"id\":61646,\"location_uid\":\"11\",\"started_at\":\"2024-01-23T04:13:01.000Z\",\"finished_at\":\"2024-01-23T06:15:48.000Z\",\"alert_type\":\"air_raid\"},{\"id\":60637,\"location_uid\":\"11\",\"started_at\":\"2024-01-13T09:52:53.000Z\",\"finished_at\":\"2024-01-13T11:13:53.000Z\",\"alert_type\":\"air_raid\"}]",
+    "payloadType": "json",
+    "x": 180, "y": 200,
+    "wires": [["n7_stats_string"]]
+  },
+  {
+    "id": "n7_stats_string",
+    "type": "alert-stats",
+    "z": "tab_pr7",
+    "name": "Статистика (рядок)",
+    "locationUid": "11",
+    "outputFormat": "string",
+    "minDuration": 0,
+    "x": 460, "y": 200,
+    "wires": [["n7_debug_string"]]
+  },
+  {
+    "id": "n7_debug_string",
+    "type": "debug",
+    "z": "tab_pr7",
+    "name": "Результат (string)",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 720, "y": 200,
+    "wires": []
+  },
+  {
+    "id": "n7_inject_min",
+    "type": "inject",
+    "z": "tab_pr7",
+    "name": "Тест мін. тривалість 3600с",
+    "props": [{"p": "payload"}],
+    "once": false,
+    "payload": "[{\"id\":60746,\"location_uid\":\"11\",\"started_at\":\"2024-01-14T10:30:33.000Z\",\"finished_at\":\"2024-01-14T10:57:05.000Z\",\"alert_type\":\"air_raid\"},{\"id\":61646,\"location_uid\":\"11\",\"started_at\":\"2024-01-23T04:13:01.000Z\",\"finished_at\":\"2024-01-23T06:15:48.000Z\",\"alert_type\":\"air_raid\"}]",
+    "payloadType": "json",
+    "x": 180, "y": 300,
+    "wires": [["n7_stats_min"]]
+  },
+  {
+    "id": "n7_stats_min",
+    "type": "alert-stats",
+    "z": "tab_pr7",
+    "name": "Фільтр > 3600с",
+    "locationUid": "11",
+    "outputFormat": "object",
+    "minDuration": 3600,
+    "x": 460, "y": 300,
+    "wires": [["n7_debug_min"]]
+  },
+  {
+    "id": "n7_debug_min",
+    "type": "debug",
+    "z": "tab_pr7",
+    "name": "Результат (фільтр)",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 720, "y": 300,
+    "wires": []
+  }
+]
